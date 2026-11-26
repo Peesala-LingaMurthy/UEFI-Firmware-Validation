@@ -1,0 +1,13 @@
+{
+    "analysis_time": "2026-11-26 21:41:31.160565",
+    "log_file": "logs/uefi_boot.log",
+    "total_log_lines": 11,
+    "errors": [],
+    "warnings": [],
+    "expected_boot_device_events": [
+        "BdsDxe: failed to load Boot0001 \"UEFI QEMU DVD-ROM QM00005 \" from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0): Not Found"
+    ],
+    "information_count": 10,
+    "uefi_shell_detected": true,
+    "firmware_version": "2.70"
+}

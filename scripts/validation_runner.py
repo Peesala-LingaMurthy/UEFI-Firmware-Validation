@@ -1,7 +1,9 @@
+
 import os
 import datetime
 import subprocess
 import hashlib
+import json
 
 tests = [
     {
@@ -60,7 +62,7 @@ with open("logs/validation.log", "a") as log:
         print(result)
         log.write(result + "\n")
 
-    # UEFI_004: QEMU startup test
+    # UEFI_004: QEMU UEFI startup test
     print("\nRunning QEMU UEFI startup test...")
 
     temp_vars = "/tmp/UEFI_TEST_VARS.fd"
@@ -139,6 +141,51 @@ with open("logs/validation.log", "a") as log:
 
     test_result = (
         "UEFI_005 | Firmware SHA-256 checksum generation | "
+        f"{status}"
+    )
+
+    print(test_result)
+    log.write(test_result + "\n")
+
+    # UEFI_006: UEFI boot log analysis
+    print("\nRunning UEFI boot log analysis test...")
+
+    try:
+        analyzer = subprocess.run(
+            ["python3", "scripts/uefi_log_analyzer.py"],
+            capture_output=True,
+            text=True
+        )
+
+        report_file = "reports/uefi_log_analysis.json"
+
+        if analyzer.returncode != 0:
+            raise RuntimeError(analyzer.stderr or "Analyzer failed")
+
+        with open(report_file, "r") as file:
+            analysis = json.load(file)
+
+        if (
+            analysis["total_log_lines"] > 0
+            and analysis["uefi_shell_detected"] is True
+            and analysis["firmware_version"] is not None
+        ):
+            status = "PASS"
+        else:
+            status = "FAIL"
+
+        print("UEFI shell detected:", analysis["uefi_shell_detected"])
+        print("Firmware version:", analysis["firmware_version"])
+
+    except Exception as error:
+        status = "FAIL"
+        print("Log analysis test error:", error)
+
+    passed += status == "PASS"
+    failed += status == "FAIL"
+
+    test_result = (
+        "UEFI_006 | UEFI boot log analysis | "
         f"{status}"
     )
 
