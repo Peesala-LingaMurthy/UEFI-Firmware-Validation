@@ -1,0 +1,13 @@
+# Local UEFI variable storage
+firmware/OVMF_VARS.fd
+
+# Execution logs
+logs/*.log
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/

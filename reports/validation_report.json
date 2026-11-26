@@ -1,0 +1,29 @@
+{
+    "project": "UEFI Firmware Validation Framework",
+    "execution_time": "2026-11-26 14:40:18.100334",
+    "total_tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "results": [
+        {
+            "Test ID": "UEFI_001",
+            "Test Description": "Check UEFI firmware code file",
+            "Status": "PASS"
+        },
+        {
+            "Test ID": "UEFI_002",
+            "Test Description": "Check UEFI variable storage file",
+            "Status": "PASS"
+        },
+        {
+            "Test ID": "UEFI_003",
+            "Test Description": "Check QEMU emulator installation",
+            "Status": "PASS"
+        },
+        {
+            "Test ID": "UEFI_004",
+            "Test Description": "QEMU UEFI virtual machine startup test",
+            "Status": "PASS"
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+Test ID,Test Description,Status
+UEFI_001,Check UEFI firmware code file,PASS
+UEFI_002,Check UEFI variable storage file,PASS
+UEFI_003,Check QEMU emulator installation,PASS
+UEFI_004,QEMU UEFI virtual machine startup test,PASS
