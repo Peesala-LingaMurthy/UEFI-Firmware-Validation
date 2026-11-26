@@ -1,7 +1,7 @@
-
 import os
 import datetime
 import subprocess
+import hashlib
 
 tests = [
     {
@@ -41,6 +41,7 @@ with open("logs/validation.log", "a") as log:
 
     print(f"Execution Time: {timestamp}\n")
 
+    # UEFI_001 to UEFI_003
     for test in tests:
 
         if os.path.exists(test["file"]):
@@ -59,7 +60,7 @@ with open("logs/validation.log", "a") as log:
         print(result)
         log.write(result + "\n")
 
-    # UEFI_004: Test QEMU startup with OVMF firmware
+    # UEFI_004: QEMU startup test
     print("\nRunning QEMU UEFI startup test...")
 
     temp_vars = "/tmp/UEFI_TEST_VARS.fd"
@@ -87,12 +88,13 @@ with open("logs/validation.log", "a") as log:
             "-no-reboot"
         ]
 
-        result = subprocess.run(command, capture_output=True, text=True)
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True
+        )
 
-        if result.returncode == 124:
-            status = "PASS"
-        else:
-            status = "FAIL"
+        status = "PASS" if result.returncode == 124 else "FAIL"
 
     except Exception as error:
         status = "FAIL"
@@ -109,6 +111,41 @@ with open("logs/validation.log", "a") as log:
     print(test_result)
     log.write(test_result + "\n")
 
+    # UEFI_005: SHA-256 checksum generation
+    print("\nRunning firmware SHA-256 checksum test...")
+
+    firmware_file = "/usr/share/OVMF/OVMF_CODE.fd"
+
+    try:
+        sha256 = hashlib.sha256()
+
+        with open(firmware_file, "rb") as file:
+            for block in iter(lambda: file.read(4096), b""):
+                sha256.update(block)
+
+        checksum = sha256.hexdigest()
+
+        status = "PASS"
+
+        print("Firmware SHA-256:", checksum)
+        log.write("Firmware SHA-256: " + checksum + "\n")
+
+    except Exception as error:
+        status = "FAIL"
+        print("Checksum test error:", error)
+
+    passed += status == "PASS"
+    failed += status == "FAIL"
+
+    test_result = (
+        "UEFI_005 | Firmware SHA-256 checksum generation | "
+        f"{status}"
+    )
+
+    print(test_result)
+    log.write(test_result + "\n")
+
+    # Final summary
     total = passed + failed
 
     print("\n========== TEST SUMMARY ==========")
